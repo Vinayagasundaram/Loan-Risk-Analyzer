@@ -79,7 +79,7 @@ function App() {
             AI Risk Assessor
           </div>
           <h1 className="text-3xl font-bold font-display tracking-tight text-white">
-            Loan Risk Predictor
+            Loan Risk Analyzer
           </h1>
           <p className="text-sm text-zinc-400 mt-2">
             Calculate default probability and decision status for loan applications.
