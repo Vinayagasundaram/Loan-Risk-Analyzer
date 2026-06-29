@@ -304,10 +304,6 @@ function App() {
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="w-full text-center py-4 text-[10px] text-zinc-600">
-        <p>© 2026 CreditShield Risk Engine. All rights reserved.</p>
-      </footer>
     </div>
   );
 }
