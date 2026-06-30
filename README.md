@@ -1,73 +1,159 @@
-# Loan Default Risk Prediction System
+# 💳 Loan Risk Analyzer
 
-AI-powered web application for predicting loan default risk using a trained Logistic Regression model.
+An AI-powered web application that predicts whether a loan applicant is likely to default using a trained **Logistic Regression** machine learning model. The application provides an easy-to-use interface where users enter applicant information and receive an instant risk assessment along with approval status.
 
-## Project Structure
+---
 
-```
-Credit loan project/
-├── backend/
-│   ├── credit_risk_model.pkl     # Trained model (existing)
-│   ├── scaler.pkl               # RobustScaler (existing)
-│   ├── main.py                  # FastAPI application
-│   └── requirements.txt         # Python dependencies
-├── frontend/
-│   ├── index.html
+## 📌 Overview
+
+Loan Risk Analyzer helps financial institutions estimate the likelihood of loan default based on applicant information such as income, credit score, employment history, education level, and housing status.
+
+The project consists of:
+
+* **Frontend:** React + Vite + Tailwind CSS
+* **Backend:** FastAPI
+* **Machine Learning:** Logistic Regression (scikit-learn)
+
+---
+
+## ✨ Features
+
+* Predicts loan default risk in real time
+* Displays approval status and risk level
+* Calculates default probability
+* FastAPI REST API for predictions
+* Responsive React user interface
+* Input validation
+* Model preprocessing using RobustScaler
+* Modern financial dashboard design
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+
+* React
+* Vite
+* Tailwind CSS
+* Axios
+* Framer Motion
+* Lucide React
+
+### Backend
+
+* FastAPI
+* Python
+* scikit-learn
+* NumPy
+* Uvicorn
+
+### Machine Learning
+
+* Logistic Regression
+* RobustScaler
+* Pickle (.pkl)
+
+---
+
+## 📁 Project Structure
+
+```text
+Loan-Risk-Analyzer
+│
+├── backend
+│   ├── main.py
+│   ├── credit_risk_model.pkl
+│   ├── scaler.pkl
+│   └── requirements.txt
+│
+├── frontend
+│   ├── src
 │   ├── package.json
 │   ├── vite.config.js
-│   ├── tailwind.config.js
-│   ├── postcss.config.js
-│   └── src/
-│       ├── main.jsx
-│       ├── App.jsx
-│       └── index.css
+│   └── ...
+│
 └── README.md
 ```
 
-## Backend Setup
+---
 
-### Prerequisites
-- Python 3.8+
-- pip
+## 📊 Input Parameters
 
-### Installation
+| Feature          | Description                            |
+| ---------------- | -------------------------------------- |
+| Age              | Applicant's age                        |
+| Annual Income    | Annual income (USD)                    |
+| Loan Amount      | Requested loan amount                  |
+| Credit Score     | Credit score (300–850)                 |
+| Employment Years | Years of employment                    |
+| Education Level  | High School, Bachelor's, Master's, PhD |
+| Housing Status   | Rent, Mortgage, Own                    |
 
-1. Navigate to the backend directory:
+---
+
+## ⚙️ Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Vinayagasundaram/Loan-Risk-Analyzer.git
+
+cd Loan-Risk-Analyzer
+```
+
+---
+
+### Backend Setup
+
 ```bash
 cd backend
-```
 
-2. Create a virtual environment:
-```bash
 python -m venv venv
-```
 
-3. Activate the virtual environment:
-```bash
 # Windows
 venv\Scripts\activate
 
-# macOS/Linux
+# Linux / macOS
 source venv/bin/activate
-```
 
-4. Install dependencies:
-```bash
 pip install -r requirements.txt
-```
 
-5. Run the FastAPI server:
-```bash
 python main.py
 ```
 
-The backend will be available at `http://localhost:8000`
+Backend runs on:
 
-### API Endpoint
+```text
+http://localhost:8000
+```
 
-**POST** `/predict`
+---
 
-Request body:
+### Frontend Setup
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Frontend runs on:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 🔗 API Endpoint
+
+### POST `/predict`
+
+Example Request
+
 ```json
 {
   "age": 35,
@@ -80,7 +166,8 @@ Request body:
 }
 ```
 
-Response:
+Example Response
+
 ```json
 {
   "prediction": 0,
@@ -90,130 +177,26 @@ Response:
 }
 ```
 
-## Frontend Setup
+---
 
-### Prerequisites
-- Node.js 18+
-- npm
+## 🚀 Future Improvements
 
-### Installation
+* Support multiple machine learning models
+* User authentication
+* Prediction history
+* Admin dashboard
+* Model retraining pipeline
+* Cloud deployment
+* Explainable AI (SHAP/LIME)
+* Loan analytics dashboard
 
-1. Navigate to the frontend directory:
-```bash
-cd frontend
-```
+---
 
-2. Install dependencies:
-```bash
-npm install
-```
+## 📷 Screenshots
 
-3. Start the development server:
-```bash
-npm run dev
-```
+Add screenshots of:
 
-The frontend will be available at `http://localhost:5173`
-
-### Build for Production
-
-```bash
-npm run build
-```
-
-## Features
-
-### Backend
-- ✅ FastAPI with proper model loading and scaling
-- ✅ Critical scaling logic: Uses `scaler.transform()` before prediction
-- ✅ Input validation with Pydantic models
-- ✅ CORS support for frontend integration
-- ✅ Error handling and proper HTTP responses
-
-### Frontend
-- ✅ Kinetic Typography Design System
-- ✅ Responsive form with all required inputs
-- ✅ Real-time validation and loading states
-- ✅ Dynamic result display with color-coded risk levels
-- ✅ Marquee animations and motion effects
-- ✅ Professional financial dashboard aesthetic
-
-### Design System Implementation
-- **Color Scheme**: Rich black (#09090B), off-white (#FAFAFA), acid yellow (#DFE104)
-- **Typography**: Space Grotesk font with aggressive scale hierarchy
-- **Motion**: Infinite marquees, hover transformations, scroll animations
-- **Brutalist Styling**: Sharp corners, 2px borders, no shadows
-- **Responsive Design**: Mobile-first with dramatic viewport-based typography
-
-## Input Features
-
-- **Age**: Integer (18-100)
-- **Annual Income**: Float (USD)
-- **Loan Amount**: Float (USD)
-- **Credit Score**: Integer (300-850)
-- **Employment Years**: Float (years)
-- **Education Level**: 
-  - 0: High School
-  - 1: Bachelors
-  - 2: Masters
-  - 3: PhD
-- **Housing Status**:
-  - 0: Rent
-  - 1: Mortgage
-  - 2: Own
-
-## Running Both Servers
-
-### Terminal 1 (Backend)
-```bash
-cd backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python main.py
-```
-
-### Terminal 2 (Frontend)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## Testing the API
-
-You can test the backend API directly using curl:
-
-```bash
-curl -X POST "http://localhost:8000/predict" \
--H "Content-Type: application/json" \
--d '{
-  "age": 35,
-  "income": 75000,
-  "loan_amount": 25000,
-  "credit_score": 720,
-  "employment_years": 8,
-  "education_level": 1,
-  "housing_status": 2
-}'
-```
-
-## Technology Stack
-
-### Backend
-- FastAPI
-- scikit-learn
-- NumPy
-- Uvicorn
-
-### Frontend
-- React 18
-- Vite
-- Tailwind CSS
-- Framer Motion
-- Axios
-- Lucide React
-
-## License
-
-This project is for educational purposes.
+* Home Page
+* Prediction Form
+* Risk Prediction Result
+* Responsive Mobile View
